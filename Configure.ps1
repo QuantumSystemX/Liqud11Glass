@@ -1,4 +1,4 @@
-# WinCustom — Liquid Glass Edition | Windows PowerShell 5.1
+﻿# WinCustom — Liquid Glass Edition | Windows PowerShell 5.1
 # Native Windows settings only. Built-in transparency is not equivalent to Acrylic/Blur.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms
@@ -61,7 +61,16 @@ function Apply-Settings {
  $accent=[Convert]::ToUInt32(('FF'+$rgb),16);$glass=[Convert]::ToUInt32(('C0'+$rgb),16)
  Dword $d 'AccentColor' $accent;Dword $d 'ColorizationColor' $glass;Dword $d 'ColorizationAfterglow' $glass
  if($script:Wallpaper -and (Test-Path -LiteralPath $script:Wallpaper)){
-  if(-not('WinCustomWallpaperApi' -as [type])){Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class WinCustomWallpaperApi { [DllImport("user32.dll",CharSet=CharSet.Auto)] public static extern bool SystemParametersInfo(int a,int b,string c,int d); }'}
+  if(-not('WinCustomWallpaperApi' -as [type])){
+   $wallpaperSource = @'
+using System.Runtime.InteropServices;
+public static class WinCustomWallpaperApi {
+ [DllImport("user32.dll", CharSet=CharSet.Auto)]
+ public static extern bool SystemParametersInfo(int action, int param, string fileName, int flags);
+}
+'@
+   Add-Type -TypeDefinition $wallpaperSource
+  }
   [void][WinCustomWallpaperApi]::SystemParametersInfo(20,0,$script:Wallpaper,3)
  }
  Log 'Settings applied.';[void][Windows.Forms.MessageBox]::Show('Настройки записаны. Для части изменений может потребоваться перезапуск Проводника или выход из системы.','WinCustom')
@@ -89,7 +98,15 @@ $script:Status=Label $head 'READY  •  LOCAL SETTINGS' 760 48 330 26 9 $true;$s
 $form.Add_Shown({
  try {
   if(-not('WinCustomDwmBackdrop' -as [type])) {
-   Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class WinCustomDwmBackdrop { [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size); }'
+   $dwmSource = @'
+using System;
+using System.Runtime.InteropServices;
+public static class WinCustomDwmBackdrop {
+ [DllImport("dwmapi.dll")]
+ public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+}
+'@
+   Add-Type -TypeDefinition $dwmSource
   }
   [int]$dark=1;[int]$backdrop=3;[int]$corner=2
   [void][WinCustomDwmBackdrop]::DwmSetWindowAttribute($form.Handle,20,[ref]$dark,4)
