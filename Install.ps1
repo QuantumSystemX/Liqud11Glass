@@ -216,10 +216,10 @@ New-ItemProperty -Path $Personalize -Name EnableTransparency -PropertyType DWord
 
 $Dwm = 'HKCU:\Software\Microsoft\Windows\DWM'
 New-Item -Path $Dwm -Force | Out-Null
-New-ItemProperty -Path $Dwm -Name ColorizationColor -PropertyType DWord -Value ([uint32]0xC0552B88) -Force | Out-Null
-New-ItemProperty -Path $Dwm -Name ColorizationAfterglow -PropertyType DWord -Value ([uint32]0xC0552B88) -Force | Out-Null
-New-ItemProperty -Path $Dwm -Name AccentColor -PropertyType DWord -Value ([uint32]0xFF9B6CFF) -Force | Out-Null
-New-ItemProperty -Path $Dwm -Name AccentColorInactive -PropertyType DWord -Value ([uint32]0xFF292238) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name ColorizationColor -PropertyType DWord -Value ([Convert]::ToUInt32('C0552B88', 16)) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name ColorizationAfterglow -PropertyType DWord -Value ([Convert]::ToUInt32('C0552B88', 16)) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name AccentColor -PropertyType DWord -Value ([Convert]::ToUInt32('FF9B6CFF', 16)) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name AccentColorInactive -PropertyType DWord -Value ([Convert]::ToUInt32('FF292238', 16)) -Force | Out-Null
 
 $ExplorerAdvanced = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
 New-ItemProperty -Path $ExplorerAdvanced -Name TaskbarAl -PropertyType DWord -Value 1 -Force | Out-Null
