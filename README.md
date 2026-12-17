@@ -63,10 +63,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configure.ps1
 The GUI opens as a maximized six-section control center:
 
 - **Appearance** — light/dark mode, accent color, wallpaper selection.
-- **Liquid Glass** — Windows transparency toggle and a visual concept preview.
+- **Liquid Glass** — Windows transparency toggle, visual concept preview, and a best-effort Windows 11 DWM system-backdrop request (falls back gracefully when unsupported).
 - **Taskbar** — alignment, accent color, search display, widgets, Task View.
 - **Explorer** — file extensions, hidden/system files, Explorer start location.
 - **Windows** — notes on supported system customization and Explorer restart.
 - **System** — JSON profiles, registry backup, restore launcher, and activity log.
 
-Settings are applied to the current Windows user. Some shell changes may require restarting Explorer or signing out. The built-in transparency toggle does not create true Acrylic/Blur; a compatible separate component such as TranslucentTB is still required for stronger taskbar blur. WinCustom does not silently install it or patch protected Windows files.
+Settings are applied to the current Windows user. Some shell changes may require restarting Explorer or signing out. The built-in transparency toggle does not guarantee true Acrylic/Blur throughout the WinForms interface; DWM backdrop support depends on Windows build and composition. A compatible separate component such as TranslucentTB is still required for stronger taskbar blur. WinCustom does not silently install it or patch protected Windows files.
