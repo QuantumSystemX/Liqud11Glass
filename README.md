@@ -50,3 +50,14 @@ The installer saves the original registry keys and wallpaper in the generated as
 ## Notes
 
 This is a customization pack, not a replacement Windows shell. The wallpaper is generated locally at 3840×2160; no external image download is required.
+
+
+## GUI settings app
+
+Run `Configure.ps1` from Windows PowerShell to open the WinCustom settings window:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configure.ps1
+```
+
+The GUI lets you switch light/dark mode, enable Windows transparency, choose an accent color, change taskbar alignment, and select a wallpaper. It saves a one-time backup of the relevant registry keys before applying settings. It does not install TranslucentTB or modify protected Windows system files.
