@@ -60,4 +60,13 @@ Run `Configure.ps1` from Windows PowerShell to open the WinCustom settings windo
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configure.ps1
 ```
 
-The GUI lets you switch light/dark mode, enable Windows transparency, choose an accent color, change taskbar alignment, and select a wallpaper. It saves a one-time backup of the relevant registry keys before applying settings. It does not install TranslucentTB or modify protected Windows system files.
+The GUI opens as a maximized six-section control center:
+
+- **Appearance** — light/dark mode, accent color, wallpaper selection.
+- **Liquid Glass** — Windows transparency toggle and a visual concept preview.
+- **Taskbar** — alignment, accent color, search display, widgets, Task View.
+- **Explorer** — file extensions, hidden/system files, Explorer start location.
+- **Windows** — notes on supported system customization and Explorer restart.
+- **System** — JSON profiles, registry backup, restore launcher, and activity log.
+
+Settings are applied to the current Windows user. Some shell changes may require restarting Explorer or signing out. The built-in transparency toggle does not create true Acrylic/Blur; a compatible separate component such as TranslucentTB is still required for stronger taskbar blur. WinCustom does not silently install it or patch protected Windows files.
