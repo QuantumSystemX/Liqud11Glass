@@ -31,7 +31,7 @@ function Combo($p,[string]$key,[string]$t,[string[]]$items,[int]$x,[int]$y,[int]
  $o.SelectedIndex=[Math]::Max(0,[Math]::Min($selected,$items.Count-1));$p.Controls.Add($o);$script:C[$key]=$o;return $o
 }
 function Button($p,[string]$t,[int]$x,[int]$y,[int]$w,[scriptblock]$action,[bool]$primary=$false){
- $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,42);$o.FlatStyle='Flat';$o.FlatAppearance.BorderSize=1;$o.FlatAppearance.BorderColor=[Drawing.Color]::FromArgb(91,72,126);$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Cursor=[Windows.Forms.Cursors]::Hand;$o.Add_MouseEnter({$this.BackColor=[Drawing.Color]::FromArgb(77,57,111)});$o.Add_MouseLeave({$this.BackColor=$script:Card});$o.Add_Click($action);$p.Controls.Add($o);return $o
+ $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,42);$o.FlatStyle='Flat';$o.FlatAppearance.BorderSize=1;$o.FlatAppearance.BorderColor=[Drawing.Color]::FromArgb(91,72,126);$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Cursor=[Windows.Forms.Cursors]::Hand;$o.Add_MouseEnter({param($sender,$eventArgs) $sender.BackColor=[Drawing.Color]::FromArgb(77,57,111)});$o.Add_MouseLeave({param($sender,$eventArgs) $sender.BackColor=$script:Card});$o.Add_Click($action);$p.Controls.Add($o);return $o
 }
 function Section($p,[string]$t,[int]$y){[void](Label $p $t 32 $y 800 34 15 $true);$l=New-Object Windows.Forms.Panel;$l.Location=New-Object Drawing.Point(32,$y+38);$l.Size=New-Object Drawing.Size(900,1);$l.BackColor=[Drawing.Color]::FromArgb(78,66,103);$p.Controls.Add($l)}
 function Backup-Settings {
@@ -51,7 +51,7 @@ function Apply-Settings {
  Dword $p 'ColorPrevalence' ([uint32]([int]$script:C.TaskbarAccent.Checked))
  Dword $a 'TaskbarAl' ([uint32]$script:C.TaskbarAlign.SelectedIndex)
  Dword $a 'HideFileExt' ([uint32]([int](-not $script:C.ShowExtensions.Checked)))
- Dword $a 'Hidden' ([uint32](if($script:C.ShowHidden.Checked){1}else{2}))
+ $hiddenMode=2;if($script:C.ShowHidden.Checked){$hiddenMode=1};Dword $a 'Hidden' ([uint32]$hiddenMode)
  Dword $a 'ShowSuperHidden' ([uint32]([int]$script:C.ShowProtected.Checked))
  Dword $a 'LaunchTo' ([uint32]($script:C.ExplorerStart.SelectedIndex+1))
  Dword $a 'TaskbarDa' ([uint32]([int](-not $script:C.Widgets.Checked)))
@@ -101,7 +101,8 @@ $form.Add_Shown({
 $tabs=New-Object Windows.Forms.TabControl;$tabs.Dock='Fill';$tabs.Font=New-Object Drawing.Font('Segoe UI',10,[Drawing.FontStyle]::Bold)
 $tabs.DrawMode='OwnerDrawFixed';$tabs.SizeMode='Fixed';$tabs.ItemSize=New-Object Drawing.Size(142,42)
 $tabs.Add_DrawItem({
- $g=$_.Graphics;$r=$_.Bounds;$idx=$_.Index;$isSelected=($idx -eq $tabs.SelectedIndex)
+ param($sender,$e)
+ $g=$e.Graphics;$r=$e.Bounds;$idx=$e.Index;$isSelected=($idx -eq $tabs.SelectedIndex)
  $bg=if($isSelected){[Drawing.Color]::FromArgb(65,48,91)}else{[Drawing.Color]::FromArgb(25,21,38)}
  $b=New-Object Drawing.SolidBrush($bg);$g.FillRectangle($b,$r);$b.Dispose()
  $fg=if($isSelected){[Drawing.Color]::FromArgb(232,215,255)}else{[Drawing.Color]::FromArgb(164,151,190)}
