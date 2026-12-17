@@ -29,7 +29,7 @@ if ($null -ne $OriginalWallpaper) {
 
 Add-Type -AssemblyName System.Drawing
 
-if (-not ('WinCustom.NativeMethods' -as [type])) {
+if (-not ('WinCustomNativeMethods' -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
@@ -146,7 +146,6 @@ function New-GlassIcon {
 
     switch ($Kind) {
         'pc' {
-            $G.DrawRoundedRectangle = $null
             $G.DrawRectangle($WhitePen, 77, 82, 102, 70)
             $G.DrawLine($WhitePen, 128, 153, 128, 174)
             $G.DrawLine($WhitePen, 99, 177, 157, 177)
@@ -163,7 +162,6 @@ function New-GlassIcon {
             $G.DrawArc($WhitePen, 93, 79, 70, 100, 90, 180)
         }
         'game' {
-            $G.DrawRoundedRectangle($null)
             $G.DrawRectangle($WhitePen, 83, 104, 90, 52)
             $G.DrawLine($WhitePen, 103, 116, 103, 143)
             $G.DrawLine($WhitePen, 90, 130, 116, 130)
@@ -212,19 +210,19 @@ New-GlassIcon 'Recycle-Bin' 'bin'
 Write-Host 'Applying Dark Liquid Glass settings...' -ForegroundColor Cyan
 $Personalize = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 New-Item -Path $Personalize -Force | Out-Null
-Set-ItemProperty -Path $Personalize -Name AppsUseLightTheme -Type DWord -Value 0
-Set-ItemProperty -Path $Personalize -Name SystemUsesLightTheme -Type DWord -Value 0
-Set-ItemProperty -Path $Personalize -Name EnableTransparency -Type DWord -Value 1
+New-ItemProperty -Path $Personalize -Name AppsUseLightTheme -PropertyType DWord -Value 0 -Force | Out-Null
+New-ItemProperty -Path $Personalize -Name SystemUsesLightTheme -PropertyType DWord -Value 0 -Force | Out-Null
+New-ItemProperty -Path $Personalize -Name EnableTransparency -PropertyType DWord -Value 1 -Force | Out-Null
 
 $Dwm = 'HKCU:\Software\Microsoft\Windows\DWM'
 New-Item -Path $Dwm -Force | Out-Null
-Set-ItemProperty -Path $Dwm -Name ColorizationColor -Type DWord -Value ([int64]0xC0552B88)
-Set-ItemProperty -Path $Dwm -Name ColorizationAfterglow -Type DWord -Value ([int64]0xC0552B88)
-Set-ItemProperty -Path $Dwm -Name AccentColor -Type DWord -Value ([int64]0xFF9B6CFF)
-Set-ItemProperty -Path $Dwm -Name AccentColorInactive -Type DWord -Value ([int64]0xFF292238)
+New-ItemProperty -Path $Dwm -Name ColorizationColor -PropertyType DWord -Value ([int64]0xC0552B88) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name ColorizationAfterglow -PropertyType DWord -Value ([int64]0xC0552B88) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name AccentColor -PropertyType DWord -Value ([int64]0xFF9B6CFF) -Force | Out-Null
+New-ItemProperty -Path $Dwm -Name AccentColorInactive -PropertyType DWord -Value ([int64]0xFF292238) -Force | Out-Null
 
 $ExplorerAdvanced = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
-Set-ItemProperty -Path $ExplorerAdvanced -Name TaskbarAl -Type DWord -Value 1
+New-ItemProperty -Path $ExplorerAdvanced -Name TaskbarAl -PropertyType DWord -Value 1 -Force | Out-Null
 
 # Apply wallpaper (SPI_SETDESKWALLPAPER = 20; update profile + broadcast change = 3)
 [void][WinCustomNativeMethods]::SystemParametersInfo(20, 0, $Wallpaper, 3)
