@@ -31,7 +31,7 @@ function Combo($p,[string]$key,[string]$t,[string[]]$items,[int]$x,[int]$y,[int]
  $o.SelectedIndex=[Math]::Max(0,[Math]::Min($selected,$items.Count-1));$p.Controls.Add($o);$script:C[$key]=$o;return $o
 }
 function Button($p,[string]$t,[int]$x,[int]$y,[int]$w,[scriptblock]$action,[bool]$primary=$false){
- $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,42);$o.FlatStyle='Flat';$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Add_Click($action);$p.Controls.Add($o);return $o
+ $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,42);$o.FlatStyle='Flat';$o.FlatAppearance.BorderSize=1;$o.FlatAppearance.BorderColor=[Drawing.Color]::FromArgb(91,72,126);$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Cursor=[Windows.Forms.Cursors]::Hand;$o.Add_MouseEnter({$this.BackColor=[Drawing.Color]::FromArgb(77,57,111)});$o.Add_MouseLeave({$this.BackColor=$script:Card});$o.Add_Click($action);$p.Controls.Add($o);return $o
 }
 function Section($p,[string]$t,[int]$y){[void](Label $p $t 32 $y 800 34 15 $true);$l=New-Object Windows.Forms.Panel;$l.Location=New-Object Drawing.Point(32,$y+38);$l.Size=New-Object Drawing.Size(900,1);$l.BackColor=[Drawing.Color]::FromArgb(78,66,103);$p.Controls.Add($l)}
 function Backup-Settings {
@@ -51,7 +51,7 @@ function Apply-Settings {
  Dword $p 'ColorPrevalence' ([uint32]([int]$script:C.TaskbarAccent.Checked))
  Dword $a 'TaskbarAl' ([uint32]$script:C.TaskbarAlign.SelectedIndex)
  Dword $a 'HideFileExt' ([uint32]([int](-not $script:C.ShowExtensions.Checked)))
- Dword $a 'Hidden' ([uint32]([int]$script:C.ShowHidden.Checked+1))
+ Dword $a 'Hidden' ([uint32](if($script:C.ShowHidden.Checked){1}else{2}))
  Dword $a 'ShowSuperHidden' ([uint32]([int]$script:C.ShowProtected.Checked))
  Dword $a 'LaunchTo' ([uint32]($script:C.ExplorerStart.SelectedIndex+1))
  Dword $a 'TaskbarDa' ([uint32]([int](-not $script:C.Widgets.Checked)))
@@ -86,7 +86,30 @@ $head=New-Object Windows.Forms.Panel;$head.Dock='Top';$head.Height=112;$head.Bac
 $logo=Label $head 'WINCUSTOM' 30 14 500 52 25 $true;$logo.ForeColor=[Drawing.Color]::FromArgb(197,157,255)
 [void](Label $head 'LIQUID GLASS EDITION  /  WINDOWS 11 CONTROL CENTER' 36 70 700 24 9)
 $script:Status=Label $head 'READY  •  LOCAL SETTINGS' 760 48 330 26 9 $true;$script:Status.ForeColor=[Drawing.Color]::FromArgb(190,150,255)
-$tabs=New-Object Windows.Forms.TabControl;$tabs.Dock='Fill';$tabs.Font=New-Object Drawing.Font('Segoe UI',10,[Drawing.FontStyle]::Bold);$form.Controls.Add($tabs)
+$form.Add_Shown({
+ try {
+  if(-not('WinCustomDwmBackdrop' -as [type])) {
+   Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class WinCustomDwmBackdrop { [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr hwnd,int attr,ref int value,int size); }'
+  }
+  [int]$dark=1;[int]$backdrop=3;[int]$corner=2
+  [void][WinCustomDwmBackdrop]::DwmSetWindowAttribute($form.Handle,20,[ref]$dark,4)
+  [void][WinCustomDwmBackdrop]::DwmSetWindowAttribute($form.Handle,38,[ref]$backdrop,4)
+  [void][WinCustomDwmBackdrop]::DwmSetWindowAttribute($form.Handle,33,[ref]$corner,4)
+  Log 'Windows DWM system backdrop requested.'
+ } catch { Log ('DWM backdrop unavailable: '+$_.Exception.Message) }
+})
+$tabs=New-Object Windows.Forms.TabControl;$tabs.Dock='Fill';$tabs.Font=New-Object Drawing.Font('Segoe UI',10,[Drawing.FontStyle]::Bold)
+$tabs.DrawMode='OwnerDrawFixed';$tabs.SizeMode='Fixed';$tabs.ItemSize=New-Object Drawing.Size(142,42)
+$tabs.Add_DrawItem({
+ $g=$_.Graphics;$r=$_.Bounds;$idx=$_.Index;$isSelected=($idx -eq $tabs.SelectedIndex)
+ $bg=if($isSelected){[Drawing.Color]::FromArgb(65,48,91)}else{[Drawing.Color]::FromArgb(25,21,38)}
+ $b=New-Object Drawing.SolidBrush($bg);$g.FillRectangle($b,$r);$b.Dispose()
+ $fg=if($isSelected){[Drawing.Color]::FromArgb(232,215,255)}else{[Drawing.Color]::FromArgb(164,151,190)}
+ $tb=New-Object Drawing.SolidBrush($fg);$sf=New-Object Drawing.StringFormat;$sf.Alignment=[Drawing.StringAlignment]::Center;$sf.LineAlignment=[Drawing.StringAlignment]::Center
+ $g.DrawString($tabs.TabPages[$idx].Text,$tabs.Font,$tb,$r,$sf);$tb.Dispose();$sf.Dispose()
+ if($isSelected){$pen=New-Object Drawing.Pen($script:Accent,3);$g.DrawLine($pen,$r.Left+18,$r.Bottom-2,$r.Right-18,$r.Bottom-2);$pen.Dispose()}
+})
+$form.Controls.Add($tabs)
 function Page([string]$name){$p=New-Object Windows.Forms.TabPage;$p.Text=$name;$p.BackColor=[Drawing.Color]::FromArgb(19,16,29);$p.AutoScroll=$true;[void]$tabs.TabPages.Add($p);return $p}
 
 # Appearance
