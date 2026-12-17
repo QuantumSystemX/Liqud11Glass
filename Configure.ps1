@@ -91,6 +91,6 @@ $apply.Text='ПРИМЕНИТЬ НАСТРОЙКИ'; $apply.Location=New-Object 
 $apply.Add_Click({ try { Apply-Config } catch { [Windows.Forms.MessageBox]::Show($_.Exception.Message,'Ошибка','OK','Error') | Out-Null } })
 $restore=New-Object Windows.Forms.Button
 $restore.Text='Открыть Restore.ps1'; $restore.Location=New-Object Drawing.Point(430,430); $restore.Size=New-Object Drawing.Size(230,48); $restore.BackColor=[Drawing.Color]::FromArgb(54,39,76); $restore.ForeColor=[Drawing.Color]::White; $form.Controls.Add($restore)
-$restore.Add_Click({ $r=Join-Path $script:Root 'Restore.ps1'; if(Test-Path $r) { Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',$r) } else { [Windows.Forms.MessageBox]::Show('Restore.ps1 не найден рядом с Configure.ps1.','WinCustom') | Out-Null } })
+$restore.Add_Click({ $r=Join-Path $script:Root 'Restore.ps1'; if(Test-Path $r) { Start-Process powershell.exe -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + $r + '"') } else { [Windows.Forms.MessageBox]::Show('Restore.ps1 не найден рядом с Configure.ps1.','WinCustom') | Out-Null } })
 Label 'Примечание: настоящий Acrylic/Blur панели задач требует отдельного инструмента.' 32 500 650
 [void]$form.ShowDialog()
