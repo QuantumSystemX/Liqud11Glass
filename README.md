@@ -26,7 +26,8 @@ A lightweight Dark Liquid Glass customization starter for Windows 11.
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
    ```
 3. Assets are generated in `%USERPROFILE%\Pictures\WinCustom\LiquidGlass`.
-4. Restart Explorer or sign out/in if some shell colors do not refresh immediately.
+4. A **WinCustom Settings** shortcut is added to the Start Menu when `Configure.ps1` is present.
+5. Restart Explorer or sign out/in if some shell colors do not refresh immediately.
 
 The script does not patch system files, replace Explorer, or silently install third-party applications.
 
