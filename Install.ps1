@@ -236,3 +236,21 @@ Write-Host "Assets: $OutputDir" -ForegroundColor Gray
 Write-Host 'To use the generated icons: right-click a shortcut > Properties > Change Icon.' -ForegroundColor Gray
 Write-Host 'For stronger taskbar Acrylic, optionally install TranslucentTB from Microsoft Store.' -ForegroundColor Gray
 Write-Host 'Run Restore.ps1 from this repository to restore the saved settings.' -ForegroundColor Yellow
+
+# Add a Start Menu shortcut for the settings center
+$ConfigureScript = Join-Path $PSScriptRoot 'Configure.ps1'
+if (Test-Path -LiteralPath $ConfigureScript) {
+    $StartMenuDir = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\WinCustom'
+    New-Item -ItemType Directory -Force -Path $StartMenuDir | Out-Null
+    $ShortcutPath = Join-Path $StartMenuDir 'WinCustom Settings.lnk'
+    $Shell = New-Object -ComObject WScript.Shell
+    $Shortcut = $Shell.CreateShortcut($ShortcutPath)
+    $Shortcut.TargetPath = Join-Path $PSHOME 'powershell.exe'
+    $Shortcut.Arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + $ConfigureScript + '"'
+    $Shortcut.WorkingDirectory = $PSScriptRoot
+    $Shortcut.Description = 'Open WinCustom Liquid Glass settings'
+    $Shortcut.Save()
+    Write-Host "Start Menu shortcut created: $ShortcutPath" -ForegroundColor Green
+} else {
+    Write-Warning 'Configure.ps1 was not found. The settings shortcut was not created.'
+}
