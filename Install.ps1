@@ -18,13 +18,16 @@ $RegistryKeys = @(
 foreach ($Key in $RegistryKeys) {
     $SafeName = ($Key -replace '[\\:]', '_') + '.reg'
     $BackupFile = Join-Path $BackupDir $SafeName
-    & reg.exe export $Key $BackupFile /y 2>$null | Out-Null
+    if (-not (Test-Path $BackupFile)) {
+        & reg.exe export $Key $BackupFile /y 2>$null | Out-Null
+    }
 }
 
 $DesktopKey = 'HKCU:\Control Panel\Desktop'
 $OriginalWallpaper = (Get-ItemProperty -Path $DesktopKey -Name Wallpaper -ErrorAction SilentlyContinue).Wallpaper
-if ($null -ne $OriginalWallpaper) {
-    Set-Content -Path (Join-Path $BackupDir 'original-wallpaper.txt') -Value $OriginalWallpaper -Encoding UTF8
+$WallpaperBackupFile = Join-Path $BackupDir 'original-wallpaper.txt'
+if (($null -ne $OriginalWallpaper) -and (-not (Test-Path $WallpaperBackupFile))) {
+    Set-Content -Path $WallpaperBackupFile -Value $OriginalWallpaper -Encoding UTF8
 }
 
 Add-Type -AssemblyName System.Drawing
