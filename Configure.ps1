@@ -75,8 +75,8 @@ function Profile-Data {
  return @{Theme=$script:C.Theme.SelectedIndex;Transparency=$script:C.Transparency.Checked;TaskbarAccent=$script:C.TaskbarAccent.Checked;TaskbarAlign=$script:C.TaskbarAlign.SelectedIndex;ShowExtensions=$script:C.ShowExtensions.Checked;ShowHidden=$script:C.ShowHidden.Checked;ShowProtected=$script:C.ShowProtected.Checked;ExplorerStart=$script:C.ExplorerStart.SelectedIndex;Widgets=$script:C.Widgets.Checked;TaskView=$script:C.TaskView.Checked;SearchMode=$script:C.SearchMode.SelectedIndex;Accent=('#{0:X2}{1:X2}{2:X2}' -f $script:Accent.R,$script:Accent.G,$script:Accent.B);Wallpaper=$script:Wallpaper}
 }
 function Load-Profile($v){
- foreach($k in @('Theme','TaskbarAlign','ExplorerStart','SearchMode')){if($null -ne $v[$k]){$script:C[$k].SelectedIndex=[Math]::Max(0,[Math]::Min([int]$v[$k],$script:C[$k].Items.Count-1))}}
- foreach($k in @('Transparency','TaskbarAccent','ShowExtensions','ShowHidden','ShowProtected','Widgets','TaskView')){if($null -ne $v[$k]){$script:C[$k].Checked=[bool]$v[$k]}}
+ foreach($k in @('Theme','TaskbarAlign','ExplorerStart','SearchMode')){$prop=$v.PSObject.Properties[$k];if($null -ne $prop){$script:C[$k].SelectedIndex=[Math]::Max(0,[Math]::Min([int]$prop.Value,$script:C[$k].Items.Count-1))}}
+ foreach($k in @('Transparency','TaskbarAccent','ShowExtensions','ShowHidden','ShowProtected','Widgets','TaskView')){$prop=$v.PSObject.Properties[$k];if($null -ne $prop){$script:C[$k].Checked=[bool]$prop.Value}}
  if($v.Accent -match '^#?[0-9A-Fa-f]{6}$'){$h=([string]$v.Accent).TrimStart('#');$script:Accent=[Drawing.Color]::FromArgb([Convert]::ToInt32($h.Substring(0,2),16),[Convert]::ToInt32($h.Substring(2,2),16),[Convert]::ToInt32($h.Substring(4,2),16));$script:ColorBox.BackColor=$script:Accent;$script:ColorText.Text='#'+$h.ToUpper()}
  $script:Wallpaper=$v.Wallpaper;if($script:Wallpaper){$script:WallText.Text=[IO.Path]::GetFileName($script:Wallpaper)}
 }
