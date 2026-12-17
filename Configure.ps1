@@ -19,21 +19,21 @@ $script:Card=[Drawing.Color]::FromArgb(39,32,57)
 
 function Log([string]$s){Add-Content -LiteralPath $script:Log -Value ('[{0}] {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'),$s) -Encoding UTF8}
 function Label($p,[string]$t,[int]$x,[int]$y,[int]$w=700,[int]$h=28,[int]$z=10,[bool]$bold=$false){
- $o=New-Object Windows.Forms.Label;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,$h);$o.ForeColor=$script:Text
+ $o=New-Object Windows.Forms.Label;$o.Text=$t;$o.Location=[Drawing.Point]::new($x,$y);$o.Size=[Drawing.Size]::new($w,$h);$o.ForeColor=$script:Text
  $f=[Drawing.FontStyle]::Regular;if($bold){$f=[Drawing.FontStyle]::Bold};$o.Font=New-Object Drawing.Font('Segoe UI',$z,$f);$p.Controls.Add($o);return $o
 }
 function Check($p,[string]$key,[string]$t,[int]$x,[int]$y,[bool]$v=$false){
- $o=New-Object Windows.Forms.CheckBox;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size(520,30);$o.Checked=$v;$o.ForeColor=$script:Text;$o.BackColor=[Drawing.Color]::Transparent;$p.Controls.Add($o);$script:C[$key]=$o;return $o
+ $o=New-Object Windows.Forms.CheckBox;$o.Text=$t;$o.Location=[Drawing.Point]::new($x,$y);$o.Size=[Drawing.Size]::new(520,30);$o.Checked=$v;$o.ForeColor=$script:Text;$o.BackColor=[Drawing.Color]::Transparent;$p.Controls.Add($o);$script:C[$key]=$o;return $o
 }
 function Combo($p,[string]$key,[string]$t,[string[]]$items,[int]$x,[int]$y,[int]$selected=0){
  [void](Label $p $t $x $y 360 25)
- $o=New-Object Windows.Forms.ComboBox;$o.DropDownStyle='DropDownList';[void]$o.Items.AddRange($items);$o.Location=New-Object Drawing.Point($x,$y+28);$o.Size=New-Object Drawing.Size(280,32);$o.BackColor=$script:Card;$o.ForeColor=$script:Text
+ $o=New-Object Windows.Forms.ComboBox;$o.DropDownStyle='DropDownList';[void]$o.Items.AddRange($items);$o.Location=[Drawing.Point]::new($x,$y+28);$o.Size=[Drawing.Size]::new(280,32);$o.BackColor=$script:Card;$o.ForeColor=$script:Text
  $o.SelectedIndex=[Math]::Max(0,[Math]::Min($selected,$items.Count-1));$p.Controls.Add($o);$script:C[$key]=$o;return $o
 }
 function Button($p,[string]$t,[int]$x,[int]$y,[int]$w,[scriptblock]$action,[bool]$primary=$false){
- $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=New-Object Drawing.Point($x,$y);$o.Size=New-Object Drawing.Size($w,42);$o.FlatStyle='Flat';$o.FlatAppearance.BorderSize=1;$o.FlatAppearance.BorderColor=[Drawing.Color]::FromArgb(91,72,126);$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Cursor=[Windows.Forms.Cursors]::Hand;$o.Add_MouseEnter({param($sender,$eventArgs) $sender.BackColor=[Drawing.Color]::FromArgb(77,57,111)});$o.Add_MouseLeave({param($sender,$eventArgs) $sender.BackColor=$script:Card});$o.Add_Click($action);$p.Controls.Add($o);return $o
+ $o=New-Object Windows.Forms.Button;$o.Text=$t;$o.Location=[Drawing.Point]::new($x,$y);$o.Size=[Drawing.Size]::new($w,42);$o.FlatStyle='Flat';$o.FlatAppearance.BorderSize=1;$o.FlatAppearance.BorderColor=[Drawing.Color]::FromArgb(91,72,126);$o.BackColor=if($primary){$script:Accent}else{$script:Card};$o.ForeColor=[Drawing.Color]::White;$o.Cursor=[Windows.Forms.Cursors]::Hand;$o.Add_MouseEnter({param($sender,$eventArgs) $sender.BackColor=[Drawing.Color]::FromArgb(77,57,111)});$o.Add_MouseLeave({param($sender,$eventArgs) $sender.BackColor=$script:Card});$o.Add_Click($action);$p.Controls.Add($o);return $o
 }
-function Section($p,[string]$t,[int]$y){[void](Label $p $t 32 $y 800 34 15 $true);$l=New-Object Windows.Forms.Panel;$l.Location=New-Object Drawing.Point(32,$y+38);$l.Size=New-Object Drawing.Size(900,1);$l.BackColor=[Drawing.Color]::FromArgb(78,66,103);$p.Controls.Add($l)}
+function Section($p,[string]$t,[int]$y){[void](Label $p $t 32 $y 800 34 15 $true);$l=New-Object Windows.Forms.Panel;$l.Location=[Drawing.Point]::new(32,$y+38);$l.Size=[Drawing.Size]::new(900,1);$l.BackColor=[Drawing.Color]::FromArgb(78,66,103);$p.Controls.Add($l)}
 function Backup-Settings {
  $keys=@('HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize','HKCU\Software\Microsoft\Windows\DWM','HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced','HKCU\Software\Microsoft\Windows\CurrentVersion\Search')
  foreach($k in $keys){$f=Join-Path $script:Backup (($k -replace '[\\:]','_')+'.reg');if(-not(Test-Path $f)){& reg.exe export $k $f /y 2>$null|Out-Null}}
@@ -90,7 +90,7 @@ function Load-Profile($v){
  $script:Wallpaper=$v.Wallpaper;if($script:Wallpaper){$script:WallText.Text=[IO.Path]::GetFileName($script:Wallpaper)}
 }
 
-$form=New-Object Windows.Forms.Form;$form.Text='WinCustom — Liquid Glass Edition';$form.WindowState='Maximized';$form.MinimumSize=New-Object Drawing.Size(900,650);$form.BackColor=[Drawing.Color]::FromArgb(15,13,23);$form.ForeColor=$script:Text;$form.Font=New-Object Drawing.Font('Segoe UI',10)
+$form=New-Object Windows.Forms.Form;$form.Text='WinCustom — Liquid Glass Edition';$form.WindowState='Maximized';$form.MinimumSize=[Drawing.Size]::new(900,650);$form.BackColor=[Drawing.Color]::FromArgb(15,13,23);$form.ForeColor=$script:Text;$form.Font=New-Object Drawing.Font('Segoe UI',10)
 $head=New-Object Windows.Forms.Panel;$head.Dock='Top';$head.Height=112;$head.BackColor=[Drawing.Color]::FromArgb(22,18,34);$form.Controls.Add($head)
 $logo=Label $head 'WINCUSTOM' 30 14 500 52 25 $true;$logo.ForeColor=[Drawing.Color]::FromArgb(197,157,255)
 [void](Label $head 'LIQUID GLASS EDITION  /  WINDOWS 11 CONTROL CENTER' 36 70 700 24 9)
@@ -116,7 +116,7 @@ public static class WinCustomDwmBackdrop {
  } catch { Log ('DWM backdrop unavailable: '+$_.Exception.Message) }
 })
 $tabs=New-Object Windows.Forms.TabControl;$tabs.Dock='Fill';$tabs.Font=New-Object Drawing.Font('Segoe UI',10,[Drawing.FontStyle]::Bold)
-$tabs.DrawMode='OwnerDrawFixed';$tabs.SizeMode='Fixed';$tabs.ItemSize=New-Object Drawing.Size(142,42)
+$tabs.DrawMode='OwnerDrawFixed';$tabs.SizeMode='Fixed';$tabs.ItemSize=[Drawing.Size]::new(142,42)
 $tabs.Add_DrawItem({
  param($sender,$e)
  $g=$e.Graphics;$r=$e.Bounds;$idx=$e.Index;$isSelected=($idx -eq $tabs.SelectedIndex)
@@ -134,7 +134,7 @@ function Page([string]$name){$p=New-Object Windows.Forms.TabPage;$p.Text=$name;$
 $p=Page 'Appearance';[void](Label $p 'Appearance' 30 24 600 42 23 $true);[void](Label $p 'Настрой внешний вид рабочего стола и общий цвет интерфейса.' 32 70 760 28)
 Section $p 'Theme' 125;Combo $p 'Theme' 'Режим Windows и приложений' @('Тёмный','Светлый') 40 180|Out-Null
 Section $p 'Accent color' 280
-$script:ColorBox=New-Object Windows.Forms.Panel;$script:ColorBox.Location=New-Object Drawing.Point(42,340);$script:ColorBox.Size=New-Object Drawing.Size(54,42);$script:ColorBox.BackColor=$script:Accent;$p.Controls.Add($script:ColorBox)
+$script:ColorBox=New-Object Windows.Forms.Panel;$script:ColorBox.Location=[Drawing.Point]::new(42,340);$script:ColorBox.Size=[Drawing.Size]::new(54,42);$script:ColorBox.BackColor=$script:Accent;$p.Controls.Add($script:ColorBox)
 $script:ColorText=Label $p '#9B6CFF' 112 345 140 30 11 $true
 Button $p 'Выбрать цвет' 270 338 160 { $d=New-Object Windows.Forms.ColorDialog;$d.Color=$script:Accent;$d.FullOpen=$true;if($d.ShowDialog() -eq 'OK'){$script:Accent=$d.Color;$script:ColorBox.BackColor=$d.Color;$script:ColorText.Text=('#{0:X2}{1:X2}{2:X2}' -f $d.Color.R,$d.Color.G,$d.Color.B)} }|Out-Null
 Section $p 'Desktop wallpaper' 425
@@ -146,7 +146,7 @@ $p=Page 'Liquid Glass';[void](Label $p 'Liquid Glass' 30 24 600 42 23 $true);[vo
 Section $p 'Transparency' 125;Check $p 'Transparency' 'Включить штатную прозрачность Windows' 42 185 $true|Out-Null
 [void](Label $p 'Это системная прозрачность Windows, а не полноценное размытие Acrylic/Blur.' 42 230 900 48)
 Section $p 'Glass preview' 305
-$glass=New-Object Windows.Forms.Panel;$glass.Location=New-Object Drawing.Point(42,365);$glass.Size=New-Object Drawing.Size(480,160);$glass.BackColor=[Drawing.Color]::FromArgb(55,85,62,120);$glass.BorderStyle='FixedSingle';$p.Controls.Add($glass)
+$glass=New-Object Windows.Forms.Panel;$glass.Location=[Drawing.Point]::new(42,365);$glass.Size=[Drawing.Size]::new(480,160);$glass.BackColor=[Drawing.Color]::FromArgb(55,85,62,120);$glass.BorderStyle='FixedSingle';$p.Controls.Add($glass)
 [void](Label $glass 'WINCUSTOM  /  GLASS SURFACE' 22 22 420 30 14 $true);[void](Label $glass 'Визуальный макет интерфейса, не реальное размытие рабочего стола.' 22 70 430 48 9)
 Button $p 'Информация об Acrylic/Blur' 42 560 250 { [void][Windows.Forms.MessageBox]::Show('Для Acrylic/Blur панели задач нужен отдельный совместимый компонент, например TranslucentTB. WinCustom не устанавливает его автоматически.','Liquid Glass') }|Out-Null
 
@@ -193,8 +193,8 @@ Button $p 'Открыть журнал' 40 455 190 {if(Test-Path $script:Log){St
 
 # Bottom action bar
 $foot=New-Object Windows.Forms.Panel;$foot.Dock='Bottom';$foot.Height=76;$foot.BackColor=[Drawing.Color]::FromArgb(24,20,37);$form.Controls.Add($foot)
-$apply=New-Object Windows.Forms.Button;$apply.Text='ПРИМЕНИТЬ ИЗМЕНЕНИЯ';$apply.Location=New-Object Drawing.Point(28,15);$apply.Size=New-Object Drawing.Size(245,46);$apply.FlatStyle='Flat';$apply.BackColor=$script:Accent;$apply.ForeColor=[Drawing.Color]::White
+$apply=New-Object Windows.Forms.Button;$apply.Text='ПРИМЕНИТЬ ИЗМЕНЕНИЯ';$apply.Location=[Drawing.Point]::new(28,15);$apply.Size=[Drawing.Size]::new(245,46);$apply.FlatStyle='Flat';$apply.BackColor=$script:Accent;$apply.ForeColor=[Drawing.Color]::White
 $apply.Add_Click({try{Apply-Settings;$script:Status.Text='APPLIED  •  RESTART EXPLORER IF NEEDED'}catch{Log ('ERROR: '+$_.Exception.Message);[void][Windows.Forms.MessageBox]::Show($_.Exception.Message,'WinCustom error','OK','Error')}});$foot.Controls.Add($apply)
-$close=New-Object Windows.Forms.Button;$close.Text='ЗАКРЫТЬ';$close.Location=New-Object Drawing.Point(290,15);$close.Size=New-Object Drawing.Size(130,46);$close.FlatStyle='Flat';$close.BackColor=$script:Card;$close.ForeColor=[Drawing.Color]::White;$close.Add_Click({$form.Close()});$foot.Controls.Add($close)
+$close=New-Object Windows.Forms.Button;$close.Text='ЗАКРЫТЬ';$close.Location=[Drawing.Point]::new(290,15);$close.Size=[Drawing.Size]::new(130,46);$close.FlatStyle='Flat';$close.BackColor=$script:Card;$close.ForeColor=[Drawing.Color]::White;$close.Add_Click({$form.Close()});$foot.Controls.Add($close)
 Log 'WinCustom settings center started.'
 [void]$form.ShowDialog()
