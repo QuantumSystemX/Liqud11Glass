@@ -2,28 +2,22 @@
 
 Новая реализация WinCustom на C# / WPF находится в `WPF/WinCustom.Wpf`. Старая PowerShell-версия сохранена отдельно и не удаляется.
 
-## Варианты сборки
+## Сборка
 
-GitHub Actions публикует два варианта для Windows 11 x64:
+GitHub Actions собирает один автономный EXE для Windows 11 x64:
 
-- **WinCustom-Compact-Windows-x64** — компактный одиночный EXE. Требует установленный **.NET 8 Desktop Runtime (Windows x64)**.
-- **WinCustom-Standalone-Windows-x64** — более крупный одиночный EXE, который включает .NET Runtime и не требует отдельной установки .NET.
+- Включает .NET Runtime — отдельно устанавливать .NET или другие компоненты не нужно.
+- Single-file publish объединяет приложение и зависимости в один EXE.
+- Включено сжатие встроенных сборок, Release-оптимизация и отключение отладочных символов.
+- Функциональность и интерфейс приложения не урезаются ради уменьшения размера.
 
-Компактная сборка использует single-file publish и сжатие встроенных зависимостей. Сжатие может немного увеличить время запуска.
-
-## Сборка вручную
-
-Компактная версия:
+Сборка вручную:
 
 ```powershell
-dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Compact
+dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -p:Optimize=true -p:PublishReadyToRun=false -o .\artifacts\WinCustom
 ```
 
-Автономная версия:
-
-```powershell
-dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Standalone
-```
+Готовый EXE будет в `artifacts\WinCustom\WinCustom.exe`.
 
 ## Реализовано в начальном каркасе
 - WPF-интерфейс с шестью разделами и тёмной фиолетовой темой.
