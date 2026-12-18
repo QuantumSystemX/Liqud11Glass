@@ -1,73 +1,48 @@
 # WinCustom — Liquid Glass Edition
 
-A lightweight Dark Liquid Glass customization starter for Windows 11.
+WinCustom is a Windows 11 customization project. The new desktop application is being rebuilt in **C# / WPF**. The earlier PowerShell version remains in the repository as a legacy fallback; it is no longer the recommended UI.
 
-## Included
+## New WPF application
 
-- Dark Windows app/system mode.
-- Windows transparency effects.
-- Violet accent palette.
-- Generated 4K dark violet/pink abstract wallpaper.
-- Matching ICO icon pack (This PC, folder, browser, games, recycle bin).
-- Optional centered taskbar alignment.
-- Restore script for the original personalization registry keys and wallpaper.
+Project: `WPF/WinCustom.Wpf/WinCustom.Wpf.csproj`
 
-## Requirements
+### Requirements
+- Windows 11 x64
+- .NET 8 SDK to build (or use the self-contained publish command below)
 
-- Windows 11
-- Windows PowerShell 5.1
-- Built-in .NET System.Drawing support
+### Build a standalone x64 application
 
-## Install
-
-1. Download this repository as a ZIP and extract it.
-2. Run `Install.ps1` with Windows PowerShell:
-   ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1
-   ```
-3. Assets are generated in `%USERPROFILE%\Pictures\WinCustom\LiquidGlass`.
-4. A **WinCustom Settings** shortcut is added to the Start Menu when `Configure.ps1` is present.
-5. Restart Explorer or sign out/in if some shell colors do not refresh immediately.
-
-The script does not patch system files, replace Explorer, or silently install third-party applications.
-
-## Stronger taskbar glass (optional)
-
-Windows 11's built-in transparency is enabled by the installer. For stronger acrylic/blur states, install **TranslucentTB** from Microsoft Store separately and set Desktop and Maximized window states to **Acrylic**. This optional app is not silently installed.
-
-## Icons
-
-The generated ICO files are ready to assign to shortcuts. Right-click a shortcut → Properties → Change Icon.
-
-## Restore
-
-Run:
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Restore.ps1
-```
-
-The installer saves the original registry keys and wallpaper in the generated assets folder.
-
-## Notes
-
-This is a customization pack, not a replacement Windows shell. The wallpaper is generated locally at 3840×2160; no external image download is required.
-
-
-## GUI settings app
-
-Run `Configure.ps1` from Windows PowerShell to open the WinCustom settings window:
+From the repository root, run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configure.ps1
+dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true
 ```
 
-The GUI opens as a maximized six-section control center:
+The published files will be placed in:
 
-- **Appearance** — light/dark mode, accent color, wallpaper selection.
-- **Liquid Glass** — Windows transparency toggle, visual concept preview, and a best-effort Windows 11 DWM system-backdrop request (falls back gracefully when unsupported).
-- **Taskbar** — alignment, accent color, search display, widgets, Task View.
-- **Explorer** — file extensions, hidden/system files, Explorer start location.
-- **Windows** — notes on supported system customization and Explorer restart.
-- **System** — JSON profiles, registry backup, restore launcher, and activity log.
+`WPF/WinCustom.Wpf/bin/Release/net8.0-windows/win-x64/publish/`
 
-Settings are applied to the current Windows user. Some shell changes may require restarting Explorer or signing out. The built-in transparency toggle does not guarantee true Acrylic/Blur throughout the WinForms interface; DWM backdrop support depends on Windows build and composition. A compatible separate component such as TranslucentTB is still required for stronger taskbar blur. WinCustom does not silently install it or patch protected Windows files.
+### Initial feature set
+- Six-section WPF control center: Appearance, Liquid Glass, Taskbar, Explorer, Windows, System.
+- Windows light/dark theme and transparency preference.
+- Wallpaper selection.
+- Taskbar alignment, accent, widgets, Task View and search options.
+- File Explorer visibility and start-location preferences.
+- JSON settings profiles.
+- Registry backup and restore.
+- Explorer restart.
+- Best-effort DWM Mica backdrop request.
+
+### Important limitations
+- DWM Mica is not the same as Acrylic/Blur and is not guaranteed on every Windows build or composition setup.
+- Some Windows shell changes require restarting Explorer or signing out.
+- The project has been committed as source; it has **not yet been built or runtime-tested on a Windows machine**. Do not treat this initial WPF version as a verified release.
+
+## Legacy PowerShell version
+
+The previous implementation is retained at the repository root:
+- `Configure.ps1`
+- `Install.ps1`
+- `Restore.ps1`
+
+It is preserved for reference and fallback while the WPF app is developed.
