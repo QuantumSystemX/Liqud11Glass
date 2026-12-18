@@ -10,7 +10,7 @@
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top">
                     <TextBlock Text="WINCUSTOM" FontSize="24" FontWeight="Bold" Foreground="#FFD2B8FF" Margin="2,6,0,0"/>
-                    <TextBlock Text="LIQUID GLASS EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}" CharacterSpacing="120" Margin="3,3,0,26"/>
+                    <TextBlock Text="LIQUID GLASS EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="3,3,0,26"/>
                 </StackPanel>
                 <StackPanel x:Name="NavPanel">
                     <Button Content="◈   Appearance" Click="NavAppearance_Click" Margin="0,4"/>
@@ -35,7 +35,7 @@
                         <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="10,8,18,18">
                             <TextBlock Text="Внешний вид" FontSize="30" FontWeight="SemiBold"/>
                             <TextBlock Text="Настрой тему, акцентный цвет и обои рабочего стола." Foreground="{StaticResource MutedBrush}" Margin="0,5,0,24"/>
-                            <Border Style="{StaticResource {x:Type Border}}" Background="{StaticResource CardBrush}" CornerRadius="14" Padding="18" Margin="0,0,0,14">
+                            <Border Background="{StaticResource CardBrush}" CornerRadius="14" Padding="18" Margin="0,0,0,14">
                                 <StackPanel><TextBlock Text="Тема Windows" FontSize="17" FontWeight="SemiBold"/>
                                     <ComboBox x:Name="ThemeCombo"><ComboBoxItem Content="Тёмная"/><ComboBoxItem Content="Светлая"/></ComboBox>
                                     <TextBlock Text="Акцентный цвет" FontSize="17" FontWeight="SemiBold"/>
