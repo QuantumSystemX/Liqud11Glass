@@ -2,19 +2,28 @@
 
 Новая реализация WinCustom на C# / WPF находится в `WPF/WinCustom.Wpf`. Старая PowerShell-версия сохранена отдельно и не удаляется.
 
-## Требования
-- Windows 11 x64
-- .NET 8 SDK для сборки (или .NET 8 Desktop Runtime для framework-dependent запуска)
+## Варианты сборки
 
-## Сборка
-Из корня репозитория выполните:
+GitHub Actions публикует два варианта для Windows 11 x64:
+
+- **WinCustom-Compact-Windows-x64** — компактный одиночный EXE. Требует установленный **.NET 8 Desktop Runtime (Windows x64)**.
+- **WinCustom-Standalone-Windows-x64** — более крупный одиночный EXE, который включает .NET Runtime и не требует отдельной установки .NET.
+
+Компактная сборка использует single-file publish и сжатие встроенных зависимостей. Сжатие может немного увеличить время запуска.
+
+## Сборка вручную
+
+Компактная версия:
 
 ```powershell
-dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true
+dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Compact
 ```
 
-Готовая публикация будет в:
-`WPF/WinCustom.Wpf/bin/Release/net8.0-windows/win-x64/publish/`
+Автономная версия:
+
+```powershell
+dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Standalone
+```
 
 ## Реализовано в начальном каркасе
 - WPF-интерфейс с шестью разделами и тёмной фиолетовой темой.
