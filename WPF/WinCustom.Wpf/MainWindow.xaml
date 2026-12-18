@@ -37,9 +37,9 @@
                             <TextBlock Text="Настрой тему, акцентный цвет и обои рабочего стола." Foreground="{StaticResource MutedBrush}" Margin="0,5,0,24"/>
                             <Border Background="{StaticResource CardBrush}" CornerRadius="14" Padding="18" Margin="0,0,0,14">
                                 <StackPanel><TextBlock Text="Тема Windows" FontSize="17" FontWeight="SemiBold"/>
-                                    <ComboBox x:Name="ThemeCombo"><ComboBoxItem Content="Тёмная"/><ComboBoxItem Content="Светлая"/></ComboBox>
+                                    <ComboBox x:Name="ThemeCombo" SelectedIndex="0"><ComboBoxItem Content="Тёмная"/><ComboBoxItem Content="Светлая"/></ComboBox>
                                     <TextBlock Text="Акцентный цвет" FontSize="17" FontWeight="SemiBold"/>
-                                    <ComboBox x:Name="AccentCombo"><ComboBoxItem Content="Violet / Pink"/><ComboBoxItem Content="Purple"/><ComboBoxItem Content="Pink"/><ComboBoxItem Content="Blue"/></ComboBox>
+                                    <ComboBox x:Name="AccentCombo" SelectedIndex="0"><ComboBoxItem Content="Violet / Pink"/><ComboBoxItem Content="Purple"/><ComboBoxItem Content="Pink"/><ComboBoxItem Content="Blue"/></ComboBox>
                                 </StackPanel>
                             </Border>
                             <Border Background="{StaticResource CardBrush}" CornerRadius="14" Padding="18">
@@ -75,12 +75,12 @@
                             <Border Background="{StaticResource CardBrush}" CornerRadius="14" Padding="18">
                                 <StackPanel>
                                     <TextBlock Text="Выравнивание значков" FontSize="16" FontWeight="SemiBold"/>
-                                    <ComboBox x:Name="TaskbarAlignCombo"><ComboBoxItem Content="По центру"/><ComboBoxItem Content="Слева"/></ComboBox>
+                                    <ComboBox x:Name="TaskbarAlignCombo" SelectedIndex="0"><ComboBoxItem Content="По центру"/><ComboBoxItem Content="Слева"/></ComboBox>
                                     <CheckBox x:Name="TaskbarAccentCheck" Content="Показывать цвет акцента на панели задач" IsChecked="True"/>
                                     <CheckBox x:Name="WidgetsCheck" Content="Показывать виджеты" IsChecked="True"/>
                                     <CheckBox x:Name="TaskViewCheck" Content="Показывать кнопку представления задач" IsChecked="True"/>
                                     <TextBlock Text="Поиск" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0"/>
-                                    <ComboBox x:Name="SearchModeCombo"><ComboBoxItem Content="Скрыть"/><ComboBoxItem Content="Только значок"/><ComboBoxItem Content="Поле поиска"/></ComboBox>
+                                    <ComboBox x:Name="SearchModeCombo" SelectedIndex="1"><ComboBoxItem Content="Скрыть"/><ComboBoxItem Content="Только значок"/><ComboBoxItem Content="Поле поиска"/></ComboBox>
                                 </StackPanel>
                             </Border>
                         </StackPanel></ScrollViewer>
@@ -95,7 +95,7 @@
                                     <CheckBox x:Name="HiddenFilesCheck" Content="Показывать скрытые файлы и папки"/>
                                     <CheckBox x:Name="ProtectedFilesCheck" Content="Показывать защищённые системные файлы"/>
                                     <TextBlock Text="Начальная папка" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0"/>
-                                    <ComboBox x:Name="ExplorerStartCombo"><ComboBoxItem Content="Главная"/><ComboBoxItem Content="Этот компьютер"/></ComboBox>
+                                    <ComboBox x:Name="ExplorerStartCombo" SelectedIndex="0"><ComboBoxItem Content="Главная"/><ComboBoxItem Content="Этот компьютер"/></ComboBox>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
