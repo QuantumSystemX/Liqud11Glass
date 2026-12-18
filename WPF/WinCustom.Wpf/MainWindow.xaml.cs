@@ -60,7 +60,7 @@ public partial class MainWindow : Window
             if (a?.GetValue("HideFileExt") is int ext) ExtensionsCheck.IsChecked = ext == 0;
             if (a?.GetValue("Hidden") is int hidden) HiddenFilesCheck.IsChecked = hidden == 1;
             if (a?.GetValue("ShowSuperHidden") is int protectedFiles) ProtectedFilesCheck.IsChecked = protectedFiles == 1;
-            if (a?.GetValue("LaunchTo") is int launch) ExplorerStartCombo.SelectedIndex = launch == 1 ? 0 : 1;
+            if (a?.GetValue("LaunchTo") is int launch) ExplorerStartCombo.SelectedIndex = launch == 1 ? 1 : 0;
             if (a?.GetValue("TaskbarDa") is int widgets) WidgetsCheck.IsChecked = widgets == 1;
             if (a?.GetValue("ShowTaskViewButton") is int taskView) TaskViewCheck.IsChecked = taskView == 1;
             using var s = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Search");
