@@ -12,7 +12,7 @@
                     <TextBlock Text="WINCUSTOM" FontSize="24" FontWeight="Bold" Foreground="#FFD2B8FF" Margin="2,6,0,0"/>
                     <TextBlock Text="LIQUID GLASS EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}" Margin="3,3,0,26"/>
                 </StackPanel>
-                <StackPanel x:Name="NavPanel">
+                <StackPanel >
                     <Button Content="◈   Appearance" Click="NavAppearance_Click" Margin="0,4"/>
                     <Button Content="◌   Liquid Glass" Click="NavGlass_Click" Margin="0,4"/>
                     <Button Content="▤   Taskbar" Click="NavTaskbar_Click" Margin="0,4"/>
