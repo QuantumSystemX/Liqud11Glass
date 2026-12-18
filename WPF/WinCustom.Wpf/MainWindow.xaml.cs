@@ -84,6 +84,23 @@ public partial class MainWindow : Window
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "SystemUsesLightTheme", ThemeCombo.SelectedIndex == 1 ? 1 : 0);
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "EnableTransparency", TransparencyCheck.IsChecked == true ? 1 : 0);
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "ColorPrevalence", TaskbarAccentCheck.IsChecked == true ? 1 : 0);
+            var accentArgb = AccentCombo.SelectedIndex switch
+            {
+                1 => unchecked((int)0xFF9B6CFF),
+                2 => unchecked((int)0xFFFF78B7),
+                3 => unchecked((int)0xFF579BFF),
+                _ => unchecked((int)0xFFB58AFF)
+            };
+            var glassArgb = AccentCombo.SelectedIndex switch
+            {
+                1 => unchecked((int)0xC09B6CFF),
+                2 => unchecked((int)0xC0FF78B7),
+                3 => unchecked((int)0xC0579BFF),
+                _ => unchecked((int)0xC0B58AFF)
+            };
+            SetDword(@"Software\Microsoft\Windows\DWM", "AccentColor", accentArgb);
+            SetDword(@"Software\Microsoft\Windows\DWM", "ColorizationColor", glassArgb);
+            SetDword(@"Software\Microsoft\Windows\DWM", "ColorizationAfterglow", glassArgb);
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "TaskbarAl", TaskbarAlignCombo.SelectedIndex == 0 ? 1 : 0);
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "HideFileExt", ExtensionsCheck.IsChecked == true ? 0 : 1);
             SetDword(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", "Hidden", HiddenFilesCheck.IsChecked == true ? 1 : 2);
