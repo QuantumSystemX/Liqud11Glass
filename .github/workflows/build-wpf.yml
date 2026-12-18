@@ -22,11 +22,23 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Publish self-contained x64
-        run: dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true
-      - name: Upload build artifact
+
+      - name: Publish compact framework-dependent EXE
+        run: dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Compact
+
+      - name: Publish standalone EXE
+        run: dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false -o .\artifacts\WinCustom-Standalone
+
+      - name: Upload compact build
         uses: actions/upload-artifact@v4
         with:
-          name: WinCustom-Windows-x64
-          path: WPF/WinCustom.Wpf/bin/Release/net8.0-windows/win-x64/publish/
+          name: WinCustom-Compact-Windows-x64
+          path: artifacts/WinCustom-Compact/
+          if-no-files-found: error
+
+      - name: Upload standalone build
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinCustom-Standalone-Windows-x64
+          path: artifacts/WinCustom-Standalone/
           if-no-files-found: error
