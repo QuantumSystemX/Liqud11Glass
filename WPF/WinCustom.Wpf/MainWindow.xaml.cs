@@ -13,7 +13,6 @@ public partial class MainWindow : Window
     private readonly string _dataRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "WinCustom", "LiquidGlass");
     private readonly string _backupRoot;
     private string? _wallpaper;
-    private bool _loaded;
 
     public MainWindow()
     {
@@ -55,6 +54,7 @@ public partial class MainWindow : Window
             using var p = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
             if (p?.GetValue("AppsUseLightTheme") is int theme) ThemeCombo.SelectedIndex = theme == 1 ? 1 : 0;
             if (p?.GetValue("EnableTransparency") is int transparency) TransparencyCheck.IsChecked = transparency == 1;
+            if (p?.GetValue("ColorPrevalence") is int taskbarAccent) TaskbarAccentCheck.IsChecked = taskbarAccent == 1;
             using var a = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced");
             if (a?.GetValue("TaskbarAl") is int align) TaskbarAlignCombo.SelectedIndex = align == 1 ? 0 : 1;
             if (a?.GetValue("HideFileExt") is int ext) ExtensionsCheck.IsChecked = ext == 0;
@@ -65,7 +65,6 @@ public partial class MainWindow : Window
             if (a?.GetValue("ShowTaskViewButton") is int taskView) TaskViewCheck.IsChecked = taskView == 1;
             using var s = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Search");
             if (s?.GetValue("SearchboxTaskbarMode") is int search) SearchModeCombo.SelectedIndex = Math.Clamp(search, 0, 2);
-            _loaded = true;
         }
         catch (Exception ex) { StatusText.Text = "Не удалось прочитать часть параметров: " + ex.Message; }
     }
@@ -171,7 +170,7 @@ public partial class MainWindow : Window
 
     private Profile CaptureProfile() => new()
     {
-        Theme = ThemeCombo.SelectedIndex, Transparency = TransparencyCheck.IsChecked == true,
+        Theme = ThemeCombo.SelectedIndex, Accent = AccentCombo.SelectedIndex, Transparency = TransparencyCheck.IsChecked == true,
         TaskbarAccent = TaskbarAccentCheck.IsChecked == true, TaskbarAlign = TaskbarAlignCombo.SelectedIndex,
         Widgets = WidgetsCheck.IsChecked == true, TaskView = TaskViewCheck.IsChecked == true,
         SearchMode = SearchModeCombo.SelectedIndex, Extensions = ExtensionsCheck.IsChecked == true,
@@ -194,7 +193,7 @@ public partial class MainWindow : Window
         try
         {
             var profile = JsonSerializer.Deserialize<Profile>(File.ReadAllText(dialog.FileName)) ?? throw new InvalidDataException("Пустой профиль.");
-            ThemeCombo.SelectedIndex = Math.Clamp(profile.Theme, 0, 1);
+            ThemeCombo.SelectedIndex = Math.Clamp(profile.Theme, 0, 1); AccentCombo.SelectedIndex = Math.Clamp(profile.Accent, 0, 3);
             TransparencyCheck.IsChecked = profile.Transparency; TaskbarAccentCheck.IsChecked = profile.TaskbarAccent;
             TaskbarAlignCombo.SelectedIndex = Math.Clamp(profile.TaskbarAlign, 0, 1);
             WidgetsCheck.IsChecked = profile.Widgets; TaskViewCheck.IsChecked = profile.TaskView;
@@ -224,6 +223,7 @@ public partial class MainWindow : Window
     private sealed class Profile
     {
         public int Theme { get; set; }
+        public int Accent { get; set; }
         public bool Transparency { get; set; } = true;
         public bool TaskbarAccent { get; set; } = true;
         public int TaskbarAlign { get; set; }
