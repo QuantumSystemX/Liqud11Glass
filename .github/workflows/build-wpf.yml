@@ -1,0 +1,32 @@
+name: Build WinCustom WPF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "WPF/**"
+      - ".github/workflows/build-wpf.yml"
+  pull_request:
+    paths:
+      - "WPF/**"
+      - ".github/workflows/build-wpf.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish self-contained x64
+        run: dotnet publish .\WPF\WinCustom.Wpf\WinCustom.Wpf.csproj -c Release -r win-x64 --self-contained true
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinCustom-Windows-x64
+          path: WPF/WinCustom.Wpf/bin/Release/net8.0-windows/win-x64/publish/
+          if-no-files-found: error
